@@ -1,0 +1,206 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: azure;
+}
+
+.robot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.head {
+  width: 150px;
+  height: 100px;
+  background: #040e44;
+  border-radius: 160px 160px 0 0;
+  margin-bottom: 20px;
+  position: relative;
+  transform-origin: bottom center; 
+  z-index: 3;
+}
+
+.eye {
+  width: 20px;
+  height: 20px;
+  background: rgb(103, 177, 211);
+  border-radius: 50%;
+  position: absolute;
+  top: 40px;
+}
+
+.eye.left { left: 30px; }
+.eye.right { right: 30px; }
+
+.body {
+  width: 160px;
+  height: 160px;
+  background: #040e44;
+  border-radius: 20px;
+  position: relative;
+  z-index: 2;
+  transform-origin: center bottom; 
+}
+
+.body .hand {
+  width: 25px;
+  height: 100px;
+  background: #040e44;
+  border-radius: 15px;
+  position: absolute;
+  top: 30px; 
+  transform-origin: top center; 
+  z-index: 4;
+}
+
+.body .hand.left { left: -35px; }
+.body .hand.right { right: -35px; }
+
+.leg {
+  width: 30px;
+  height: 90px;
+  background: #040e44;
+  border-radius: 8px;
+  position: absolute;
+  bottom: -90px;
+  z-index: 2;
+  transform-origin: top center;
+}
+
+.leg.left { left: 15px; }
+.leg.right { right: 15px; }
+
+.robot-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; 
+  border: 3px solid black; 
+  width: 500px; 
+  height: 500px; 
+  box-sizing: border-box;
+  background-color: azure;
+}
+
+.table {
+  width: 300px;
+  height: 20px;
+  background-color: #555;
+  border-radius: 4px;
+  position: absolute;
+  bottom: 100px; 
+  z-index: 1; 
+}
+
+.antenna {
+  width: 6px;
+  height: 50px;
+  background: #040e44;
+  position: absolute;
+  top: -50px; 
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  z-index: 4;
+  /* no animation by default */
+}
+
+.antenna::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: rgb(227, 78, 83);
+  border-radius: 50%;
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 5px rgba(227, 34, 34, 0.8);
+}
+
+@keyframes headSwing {
+  0%   { transform: rotate(-5deg) translateX(-3px); }
+  25%  { transform: rotate(5deg) translateX(3px); }
+  50%  { transform: rotate(-3deg) translateX(-2px); }
+  75%  { transform: rotate(3deg) translateX(2px); }
+  100% { transform: rotate(-5deg) translateX(-3px); }
+}
+
+@keyframes bodySwing {
+  0%   { transform: rotate(-5deg) translateX(-3px); }
+  25%  { transform: rotate(5deg) translateX(3px); }
+  50%  { transform: rotate(-3deg) translateX(-2px); }
+  75%  { transform: rotate(3deg) translateX(2px); }
+  100% { transform: rotate(-5deg) translateX(-3px); }
+}
+
+@keyframes leftSwing {
+  0%   { transform: rotate(0deg); }     
+  25%  { transform: rotate(60deg); }    
+  50%  { transform: rotate(-40deg); }   
+  75%  { transform: rotate(50deg); }    
+  100% { transform: rotate(0deg); }     
+}
+
+@keyframes rightSwing {
+  0%   { transform: rotate(0deg); }     
+  25%  { transform: rotate(-60deg); }    
+  50%  { transform: rotate(40deg); }   
+  75%  { transform: rotate(-50deg); }    
+  100% { transform: rotate(0deg); }     
+}
+
+@keyframes leftLegSwing {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-60deg); }  
+  50%  { transform: rotate(40deg); }
+  75%  { transform: rotate(-50deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes rightLegSwing {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(60deg); }  
+  50%  { transform: rotate(-40deg); }
+  75%  { transform: rotate(50deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes antennaSwing {
+  0%   { transform: translateX(-50%) rotate(-10deg); }
+  50%  { transform: translateX(-50%) rotate(10deg); }
+  100% { transform: translateX(-50%) rotate(-10deg); }
+}
+
+.robot:hover .head {
+  animation: headSwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .body {
+  animation: bodySwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .hand.left {
+  animation: leftSwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .hand.right {
+  animation: rightSwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .leg.left {
+  animation: leftLegSwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .leg.right {
+  animation: rightLegSwing 1.6s ease-in-out infinite;
+}
+
+.robot:hover .antenna {
+  animation: antennaSwing 1.6s ease-in-out infinite;
+}
